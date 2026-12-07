@@ -22,6 +22,7 @@ class PyTgCalls(Methods, Scaffold):
         self,
         app: Any,
         workers: int = WORKERS,
+        sync_existing_participants: bool = False,
     ):
         super().__init__()
         self._mtproto = app
@@ -36,6 +37,7 @@ class PyTgCalls(Methods, Scaffold):
         )
         self._cache_user_peer = Cache()
         self._binding = NTgCalls()
+        self.sync_existing_participants = sync_existing_participants
         self.loop = asyncio.get_event_loop()
         self.workers = workers
         self._chat_lock = ChatLock()

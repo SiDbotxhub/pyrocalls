@@ -204,7 +204,8 @@ class ConnectCall(Scaffold):
                         ).presentation_stopped,
                     )
                     self._call_sources[chat_id] = CallSources()
-                    await self._update_sources(chat_id)
+                    if self.sync_existing_participants:
+                        await self._update_sources(chat_id)
                 break
             except TelegramServerError:
                 if retries == 3 or chat_id > 0:

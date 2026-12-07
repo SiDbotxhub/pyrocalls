@@ -61,7 +61,8 @@ class RejoinCall(Scaffold):
                 await self._wait_connect[chat_id]
                 self._wait_connect.pop(chat_id, None)
                 self._call_sources[chat_id] = CallSources()
-                await self._update_sources(chat_id)
+                if self.sync_existing_participants:
+                    await self._update_sources(chat_id)
                 if presenting:
                     await self._join_presentation(chat_id, True)
             except Exception as e:

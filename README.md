@@ -42,6 +42,21 @@ app.play(
 idle()
 ```
 
+## Reducing automatic participant requests
+
+PyTgCalls can fetch existing call participants after joining or rejoining a
+group call to discover their active video sources and the local account's
+admin-mute state. Set `sync_existing_participants=False` (the default) to
+skip that full participant fetch and reduce MTProto requests:
+
+```python
+app = PyTgCalls(client, sync_existing_participants=False)
+```
+
+With this option disabled, video sources already active before joining and
+the initial admin-mute state may not be discovered until Telegram sends a
+participant update. Set it to `True` to restore the full initial sync.
+
 ## Features
 - Prebuilt wheels for macOS, Linux and Windows.
 - Supporting all type of MTProto libraries: Pyrogram, Telethon and Hydrogram.
